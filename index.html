@@ -7,26 +7,28 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MalaBlindada">
-  <link id="dynamic-manifest" rel="manifest">
-  <link id="apple-touch-icon" rel="apple-touch-icon">
   <title>MalaBlindada - Checklist de Viagem</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050d1a'/%3E%3Cpath d='M36 28V20c0-3.3 2.7-6 6-6h16c3.3 0 6 2.7 6 6v8' fill='none' stroke='%23f97316' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='20' y='28' width='60' height='54' rx='10' fill='%23f97316'/%3E%3Cpath d='M36 28v54M64 28v54' stroke='%23050d1a' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="apple-touch-icon" href="">
+
   <style>
-    /* Variáveis de cores - Tema Azul Marinho Escuro + Laranja (Zero Vermelho) */
     :root {
       --bg-body: #050d1a;
       --bg-card: #0b192c;
       --bg-input: #071222;
-      --border: #1e3a5f;
-      --text-main: #f0f6fc;
-      --text-muted: #8ca3c4;
-      --accent: #10b981;
-      --accent-hover: #34d399;
-      --orange-main: #f97316;
-      --orange-light: #fb923c;
-      --orange-bg: rgba(249, 115, 22, 0.14);
-      --orange-border: rgba(249, 115, 22, 0.45);
-      --primary: #38bdf8;
-      --modal-overlay: rgba(2, 6, 14, 0.85);
+      --border: #1b3152;
+      --border-focus: #f97316;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --orange: #f97316;
+      --orange-hover: #fb923c;
+      --orange-soft: rgba(249, 115, 22, 0.14);
+      --orange-border: rgba(249, 115, 22, 0.42);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.45);
+      --check-blue: #38bdf8;
     }
 
     * {
@@ -38,86 +40,135 @@
 
     body {
       background-color: var(--bg-body);
-      /* Padrão geométrico sutil de triângulos quase invisíveis */
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-width='1' stroke-opacity='0.035'%3E%3Cpolygon points='20,10 55,65 5,65'/%3E%3Cpolygon points='95,15 115,50 75,45'/%3E%3Cpolygon points='60,75 95,115 35,110'/%3E%3Cpolygon points='10,85 30,115 2,112'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cpolygon points='28,18 52,58 6,58' fill='none' stroke='%23ffffff' stroke-opacity='0.032' stroke-width='1.5'/%3E%3Cpolygon points='165,30 195,78 135,72' fill='%23ffffff' fill-opacity='0.018'/%3E%3Cpolygon points='95,112 122,155 72,150' fill='none' stroke='%2338bdf8' stroke-opacity='0.035' stroke-width='1.4'/%3E%3Cpolygon points='22,165 48,204 4,198' fill='%23ffffff' fill-opacity='0.016'/%3E%3Cpolygon points='175,152 204,196 150,192' fill='none' stroke='%23ffffff' stroke-opacity='0.028' stroke-width='1.5'/%3E%3C/svg%3E");
       background-repeat: repeat;
+      background-size: 220px 220px;
       color: var(--text-main);
-      padding: 16px;
-      padding-bottom: 60px;
+      padding: 0 16px 64px;
       max-width: 600px;
       margin: 0 auto;
+      min-height: 100vh;
     }
 
-    /* Cabeçalho */
+    /* Barrinha superior discreta para instalação */
+    .install-top-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #0e223d 0%, #132c4e 100%);
+      border: 1px solid var(--orange-border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .install-top-bar.visible {
+      display: flex;
+    }
+
+    .install-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .install-bar-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .install-bar-text span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .install-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-install-mini {
+      background-color: var(--orange);
+      color: #050d1a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-install-mini:active {
+      background-color: var(--orange-hover);
+      transform: scale(0.98);
+    }
+
+    .btn-close-bar {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      padding: 4px 6px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
     header {
       text-align: center;
-      padding: 16px 0 24px;
+      padding: 20px 0 22px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 24px;
     }
 
-    .logo-title {
+    .brand-row {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .logo-suitcase {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(249, 115, 22, 0.35));
     }
 
     header h1 {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       color: var(--text-main);
     }
 
+    header h1 span {
+      color: var(--orange);
+    }
+
     header p {
       font-size: 1.05rem;
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
-    /* Botão Instalar App no Celular (Cabeçalho) */
-    .btn-install-app {
-      margin-top: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1.5px solid var(--orange-main);
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.18);
-      transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s;
-    }
-
-    .btn-install-app:hover {
-      background-color: var(--orange-bg);
-      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.28);
-    }
-
-    .btn-install-app:active {
-      transform: scale(0.97);
-    }
-
-    .btn-install-app.installed {
-      border-color: var(--accent);
-      color: var(--accent-hover);
-      box-shadow: none;
-    }
-
-    /* Cartões de Seção */
     .card {
-      background-color: var(--bg-card);
+      background-color: rgba(11, 25, 44, 0.92);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px;
       margin-bottom: 22px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 25px rgba(2, 6, 15, 0.45);
     }
 
     .card-header {
@@ -139,14 +190,116 @@
     .badge {
       background-color: var(--bg-input);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      color: var(--orange);
+      font-size: 1rem;
       padding: 4px 12px;
       border-radius: 20px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    /* Campo de Adição de Itens (Input + Botão +) */
+    /* Abas de Passagem Ida e Volta */
+    .ticket-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-input);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 13px 12px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--text-main);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--border);
+    }
+
+    .status-dot.saved {
+      background-color: var(--orange);
+      box-shadow: 0 0 8px var(--orange);
+    }
+
+    .ticket-box {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      background-color: var(--bg-input);
+    }
+
+    .btn-upload {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--orange);
+      color: #050d1a;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 14px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-upload:active {
+      background-color: var(--orange-hover);
+    }
+
+    #ticket-input {
+      display: none;
+    }
+
+    #ticket-preview-container {
+      margin-top: 4px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ticket-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    #ticket-preview {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      max-height: 480px;
+      object-fit: contain;
+      background: #030711;
+    }
+
+    /* Campos de Adição de Itens */
     .add-group {
       display: flex;
       gap: 10px;
@@ -158,46 +311,40 @@
       flex: 1;
       min-width: 0;
       background-color: var(--bg-input);
-      border: 1.5px solid #264673;
+      border: 1.5px solid var(--border);
       color: var(--text-main);
       padding: 14px 16px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 1.15rem;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .add-group input[type="text"]::placeholder {
-      color: #6c86ab;
+      color: #64748b;
     }
 
     .add-group input[type="text"]:focus {
-      border-color: var(--orange-main);
-      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+      border-color: var(--orange);
     }
 
     .btn-add {
-      background-color: var(--orange-main);
-      color: #ffffff;
+      background-color: var(--orange);
+      color: #050d1a;
       border: none;
-      border-radius: 10px;
-      padding: 0 22px;
-      min-height: 52px;
+      border-radius: 12px;
+      min-width: 56px;
+      padding: 0 18px;
       font-size: 1.65rem;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.15s, transform 0.1s;
-    }
-
-    .btn-add:hover {
-      background-color: var(--orange-light);
+      flex-shrink: 0;
     }
 
     .btn-add:active {
-      transform: scale(0.96);
+      background-color: var(--orange-hover);
     }
 
     /* Lista de Itens */
@@ -215,7 +362,7 @@
       background-color: var(--bg-input);
       border: 1px solid var(--border);
       padding: 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       gap: 12px;
     }
 
@@ -225,35 +372,33 @@
       gap: 14px;
       flex: 1;
       cursor: pointer;
-      min-height: 32px;
     }
 
     .checkbox {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
       border-radius: 8px;
       border: 2px solid var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: bold;
       color: transparent;
       transition: all 0.15s;
     }
 
     .item.checked .checkbox {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background-color: var(--check-blue);
+      border-color: var(--check-blue);
+      color: #050d1a;
     }
 
     .item-text {
       font-size: 1.2rem;
       line-height: 1.35;
       word-break: break-word;
-      color: var(--text-main);
     }
 
     .item.checked .item-text {
@@ -261,648 +406,322 @@
       color: var(--text-muted);
     }
 
-    /* Botão Excluir em Laranja/Âmbar (sem vermelho) */
+    /* Botão Excluir em Âmbar/Laranja (Zero Vermelho) */
     .btn-del {
-      background-color: var(--orange-bg);
-      color: var(--orange-light);
-      border: 1px solid var(--orange-border);
-      border-radius: 8px;
+      background-color: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
       padding: 10px 14px;
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .btn-del:hover, .btn-del:active {
-      background-color: rgba(249, 115, 22, 0.25);
+    .btn-del:active {
+      background-color: rgba(245, 158, 11, 0.25);
     }
 
     .empty-msg {
       color: var(--text-muted);
       font-size: 1.05rem;
       text-align: center;
-      padding: 12px 0;
-    }
-
-    /* Seção da Passagem / Imagem (Ida e Volta) */
-    .ticket-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      background-color: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 12px 10px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.15s;
-    }
-
-    .tab-btn.active {
-      background-color: rgba(56, 189, 248, 0.14);
-      border-color: var(--primary);
-      color: var(--text-main);
-    }
-
-    .tab-status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background-color: var(--border);
-    }
-
-    .tab-btn.has-file .tab-status-dot {
-      background-color: var(--orange-main);
-    }
-
-    .ticket-box {
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      background-color: var(--bg-input);
-    }
-
-    .btn-upload {
-      display: inline-block;
-      background-color: var(--orange-main);
-      color: #ffffff;
-      font-size: 1.15rem;
-      font-weight: 700;
-      padding: 14px 22px;
-      border-radius: 10px;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: background-color 0.15s;
-    }
-
-    .btn-upload:hover {
-      background-color: var(--orange-light);
-    }
-
-    .hidden-file-input {
-      display: none;
-    }
-
-    .ticket-preview-container {
-      margin-top: 8px;
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .ticket-preview-img {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      max-height: 500px;
-      object-fit: contain;
-      background: #030811;
+      padding: 10px 0 4px;
     }
 
     .privacy-note {
       text-align: center;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       color: var(--text-muted);
       margin-top: 24px;
     }
 
-    /* Modal Customizado de Confirmação */
+    /* Modal iOS (caso abra no iPhone) */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background-color: var(--modal-overlay);
-      display: none;
+      background: rgba(2, 6, 15, 0.84);
+      backdrop-filter: blur(4px);
+      z-index: 999;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
     }
 
     .modal-box {
       background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      border: 1.5px solid var(--orange);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 420px;
       width: 100%;
-      max-width: 440px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
     }
 
-    .modal-step-badge {
-      display: inline-block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
+    .modal-box h3 {
+      font-size: 1.35rem;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .modal-box p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: var(--text-main);
       margin-bottom: 14px;
     }
 
-    .step-add {
-      background-color: rgba(16, 185, 129, 0.18);
-      color: var(--accent-hover);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-    }
-
-    .step-danger {
-      background-color: var(--orange-bg);
-      color: var(--orange-light);
-      border: 1px solid var(--orange-border);
-    }
-
-    .modal-message {
-      font-size: 1.25rem;
-      line-height: 1.45;
-      color: var(--text-main);
-      margin-bottom: 22px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 12px;
-    }
-
-    .modal-btn {
-      flex: 1;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-close-modal {
+      width: 100%;
+      background-color: var(--orange);
+      color: #050d1a;
       border: none;
-    }
-
-    .modal-btn-cancel {
-      background-color: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .modal-btn-confirm-add {
-      background-color: var(--accent);
-      color: #fff;
-    }
-
-    .modal-btn-confirm-del {
-      background-color: var(--orange-main);
-      color: #fff;
-    }
-
-    /* Passos de Instalação no Modal */
-    .install-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .install-step-card {
-      background-color: var(--bg-input);
-      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-    }
-
-    .install-step-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--orange-light);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .install-step-desc {
-      font-size: 1rem;
-      line-height: 1.45;
-      color: var(--text-main);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <!-- Cabeçalho Principal com Logo da Mala Laranja -->
-  <header>
-    <div class="logo-title">
-      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- Alça superior da mala -->
-        <path d="M9 6V4C9 2.89543 9.89543 2 11 2H13C14.1046 2 15 2.89543 15 4V6" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- Corpo principal da mala laranja -->
-        <rect x="4" y="6" width="16" height="14" rx="3" fill="#f97316"/>
-        <!-- Faixas verticais de reforço -->
-        <path d="M8.5 6V20" stroke="#050d1a" stroke-width="1.8" stroke-opacity="0.45"/>
-        <path d="M15.5 6V20" stroke="#050d1a" stroke-width="1.8" stroke-opacity="0.45"/>
-        <!-- Rodinhas -->
-        <circle cx="7.5" cy="21.5" r="1.3" fill="#fb923c"/>
-        <circle cx="16.5" cy="21.5" r="1.3" fill="#fb923c"/>
+  <!-- Barrinha superior discreta (desaparece após instalar) -->
+  <div class="install-top-bar" id="install-top-bar">
+    <div class="install-bar-left">
+      <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M23 18V13C23 10.7909 24.7909 9 27 9H37C39.2091 9 41 10.7909 41 13V18" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="11" y="18" width="42" height="36" rx="7" fill="#f97316"/>
+        <path d="M22 18V54M42 18V54" stroke="#050d1a" stroke-width="3.5"/>
       </svg>
-      <h1>MalaBlindada</h1>
-    </div>
-    <p>Seus dados ficam salvos apenas neste aparelho</p>
-    <button type="button" id="btn-install-app" class="btn-install-app" onclick="triggerAppInstall()">
-      <span>📲</span>
-      <span id="btn-install-label">Instalar App no Celular</span>
-    </button>
-  </header>
-
-  <!-- Seção Passagem / Documento com seleção Ida e Volta -->
-  <section class="card">
-    <div class="card-header">
-      <h2 class="card-title">🎫 Print da Passagem</h2>
-    </div>
-
-    <!-- Abas de seleção Ida / Volta -->
-    <div class="ticket-tabs">
-      <button type="button" id="tab-ida" class="tab-btn active" onclick="switchTicketTab('ida')">
-        <span class="tab-status-dot"></span>
-        <span>🛫 Ida</span>
-      </button>
-      <button type="button" id="tab-volta" class="tab-btn" onclick="switchTicketTab('volta')">
-        <span class="tab-status-dot"></span>
-        <span>🛬 Volta</span>
-      </button>
-    </div>
-
-    <!-- Painel Passagem de IDA -->
-    <div id="panel-ida">
-      <div class="ticket-box" id="upload-area-ida">
-        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 10px;">
-          Anexe o print da <strong>Passagem de Ida</strong> para acesso rápido offline.
-        </p>
-        <label for="ticket-input-ida" class="btn-upload">📷 Anexar Passagem de Ida</label>
-        <input type="file" id="ticket-input-ida" class="hidden-file-input" accept="image/*" onchange="handleTicketUpload(event, 'ida')">
-      </div>
-
-      <div id="preview-container-ida" class="ticket-preview-container">
-        <img id="preview-img-ida" class="ticket-preview-img" alt="Passagem de Ida anexada">
-        <button type="button" class="btn-del" style="width: 100%; padding: 14px; font-size: 1.1rem;" onclick="handleRemoveTicket('ida')">
-          Remover Passagem de Ida
-        </button>
+      <div class="install-bar-text">
+        Instalar MalaBlindada
+        <span>Acesso rápido na tela inicial</span>
       </div>
     </div>
-
-    <!-- Painel Passagem de VOLTA -->
-    <div id="panel-volta" style="display: none;">
-      <div class="ticket-box" id="upload-area-volta">
-        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 10px;">
-          Anexe o print da <strong>Passagem de Volta</strong> para acesso rápido offline.
-        </p>
-        <label for="ticket-input-volta" class="btn-upload">📷 Anexar Passagem de Volta</label>
-        <input type="file" id="ticket-input-volta" class="hidden-file-input" accept="image/*" onchange="handleTicketUpload(event, 'volta')">
-      </div>
-
-      <div id="preview-container-volta" class="ticket-preview-container">
-        <img id="preview-img-volta" class="ticket-preview-img" alt="Passagem de Volta anexada">
-        <button type="button" class="btn-del" style="width: 100%; padding: 14px; font-size: 1.1rem;" onclick="handleRemoveTicket('volta')">
-          Remover Passagem de Volta
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Container onde as 3 seções (Indispensáveis, Pet e Suplementos) são renderizadas -->
-  <div id="sections-container"></div>
-
-  <!-- Rodapé de Privacidade -->
-  <p class="privacy-note">🔒 100% Privado • Armazenamento Local</p>
-
-  <!-- Modal Customizado para Confirmações e Avisos -->
-  <div id="custom-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div id="modal-badge" class="modal-step-badge">Confirmação</div>
-      <p id="modal-text" class="modal-message"></p>
-      <div class="modal-actions" id="modal-actions"></div>
+    <div class="install-bar-actions">
+      <button type="button" class="btn-install-mini" onclick="triggerInstall()">Instalar</button>
+      <button type="button" class="btn-close-bar" onclick="dismissInstallBar()" aria-label="Fechar">✕</button>
     </div>
   </div>
 
-  <!-- Modal de Instruções de Instalação no Celular (Fallback iOS / Navegadores) -->
-  <div id="install-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-step-badge step-danger">📲 Instalar no Celular</div>
-      <p class="modal-message" style="font-size: 1.15rem; margin-bottom: 14px;">
-        Adicione o <strong>MalaBlindada</strong> à tela inicial para abrir em tela cheia e usar mesmo sem internet:
+  <header>
+    <div class="brand-row">
+      <!-- Logo da Mala Laranja -->
+      <svg class="logo-suitcase" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M23 18V13C23 10.7909 24.7909 9 27 9H37C39.2091 9 41 10.7909 41 13V18" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="11" y="18" width="42" height="36" rx="7" fill="#f97316"/>
+        <path d="M22 18V54M42 18V54" stroke="#050d1a" stroke-width="3.5"/>
+        <rect x="27" y="29" width="10" height="6" rx="2" fill="#050d1a"/>
+        <circle cx="18" cy="57" r="3" fill="#fb923c"/>
+        <circle cx="46" cy="57" r="3" fill="#fb923c"/>
+      </svg>
+      <h1>Mala<span>Blindada</span></h1>
+    </div>
+    <p>Checklist privado salvo apenas neste aparelho</p>
+  </header>
+
+  <!-- Seção Passagens (Ida e Volta) -->
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">🎫 Passagens</h2>
+    </div>
+
+    <div class="ticket-tabs">
+      <button type="button" class="tab-btn active" id="tab-ida" onclick="switchTicketTab('ida')">
+        <span class="status-dot" id="dot-ida"></span>
+        🛫 Ida
+      </button>
+      <button type="button" class="tab-btn" id="tab-volta" onclick="switchTicketTab('volta')">
+        <span class="status-dot" id="dot-volta"></span>
+        🛬 Volta
+      </button>
+    </div>
+
+    <div class="ticket-box" id="upload-area">
+      <p id="upload-label-text" style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 12px;">
+        Anexe o print da passagem de <strong>IDA</strong>.
       </p>
-      <div class="install-steps">
-        <div class="install-step-card">
-          <div class="install-step-title">🤖 Android (Chrome / Edge)</div>
-          <p class="install-step-desc">
-            1. Toque no menu <strong>⋮</strong> no canto superior direito.<br>
-            2. Escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
-          </p>
-        </div>
-        <div class="install-step-card">
-          <div class="install-step-title">🍎 iPhone / iPad (Safari)</div>
-          <p class="install-step-desc">
-            1. Toque no ícone de <strong>Compartilhar ⬆️</strong> na barra inferior.<br>
-            2. Role para baixo e toque em <strong>"Adicionar à Tela de Início"</strong>.
-          </p>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="modal-btn modal-btn-cancel" onclick="markAsInstalled()">Já instalado</button>
-        <button type="button" class="modal-btn modal-btn-confirm-del" onclick="closeInstallModal()">Entendi</button>
-      </div>
+      <label for="ticket-input" class="btn-upload">📷 Selecionar Imagem</label>
+      <input type="file" id="ticket-input" accept="image/*">
+    </div>
+
+    <div id="ticket-preview-container">
+      <span class="ticket-tag" id="ticket-tag-label">🛫 Comprovante de Ida</span>
+      <img id="ticket-preview" alt="Passagem anexada">
+      <button type="button" class="btn-del" style="width: 100%; padding: 14px; font-size: 1.1rem;" onclick="removeTicket()">
+        Remover Foto da Passagem
+      </button>
+    </div>
+  </section>
+
+  <!-- Container das 3 Listas -->
+  <div id="sections-container"></div>
+
+  <p class="privacy-note">🔒 100% Privado • Armazenamento Local no Aparelho</p>
+
+  <!-- Modal de instruções caso seja iOS -->
+  <div class="modal-backdrop" id="ios-modal" onclick="closeIosModal(event)">
+    <div class="modal-box">
+      <h3>📲 Instalar no iPhone / iPad</h3>
+      <p>1. Toque no botão <strong>Compartilhar</strong> (ícone com seta para cima) na barra do navegador.</p>
+      <p>2. Role para baixo e toque em <strong>"Adicionar à Tela de Início"</strong>.</p>
+      <button type="button" class="btn-close-modal" onclick="document.getElementById('ios-modal').style.display='none'">Entendi</button>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // Configuração PWA: Ícone SVG/PNG, Web App Manifest e Service Worker Offline
-    // =========================================================================
-    let deferredInstallPrompt = null;
-    const INSTALLED_FLAG_KEY = 'malablindada_installed_flag_v1';
+    // ====== CONFIGURAÇÃO PWA E BARRINHA SUPERIOR ======
+    let deferredPrompt = null;
+    const installTopBar = document.getElementById('install-top-bar');
+    const DISMISS_KEY = 'malablindada_install_dismissed_v1';
 
-    function generateAppIconDataUrl() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
-
-      // Fundo azul marinho profundo
-      ctx.fillStyle = '#050d1a';
-      ctx.fillRect(0, 0, 512, 512);
-
-      // Borda sutil interna
-      ctx.strokeStyle = '#1e3a5f';
-      ctx.lineWidth = 14;
-      ctx.strokeRect(24, 24, 464, 464);
-
-      // Alça superior da mala
-      ctx.strokeStyle = '#fb923c';
-      ctx.lineWidth = 26;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(196, 148);
-      ctx.lineTo(196, 108);
-      ctx.quadraticCurveTo(196, 84, 220, 84);
-      ctx.lineTo(292, 84);
-      ctx.quadraticCurveTo(316, 84, 316, 108);
-      ctx.lineTo(316, 148);
-      ctx.stroke();
-
-      // Corpo da mala laranja
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath();
-      ctx.roundRect(104, 148, 304, 260, 44);
-      ctx.fill();
-
-      // Faixas verticais de reforço
-      ctx.strokeStyle = 'rgba(5, 13, 26, 0.45)';
-      ctx.lineWidth = 22;
-      ctx.beginPath();
-      ctx.moveTo(186, 152);
-      ctx.lineTo(186, 404);
-      ctx.moveTo(326, 152);
-      ctx.lineTo(326, 404);
-      ctx.stroke();
-
-      // Rodinhas
-      ctx.fillStyle = '#fb923c';
-      ctx.beginPath();
-      ctx.arc(166, 434, 20, 0, Math.PI * 2);
-      ctx.arc(346, 434, 20, 0, Math.PI * 2);
-      ctx.fill();
-
-      return canvas.toDataURL('image/png');
+    function isAppInstalled() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+             window.navigator.standalone === true;
     }
 
     function setupPWA() {
-      try {
-        const iconUrl = generateAppIconDataUrl();
-        const appleIconLink = document.getElementById('apple-touch-icon');
-        if (appleIconLink) appleIconLink.href = iconUrl;
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+        <rect width="100" height="100" rx="22" fill="#050d1a"/>
+        <path d="M36 28V20c0-3.3 2.7-6 6-6h16c3.3 0 6 2.7 6 6v8" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+        <rect x="20" y="28" width="60" height="54" rx="10" fill="#f97316"/>
+        <path d="M36 28v54M64 28v54" stroke="#050d1a" stroke-width="5"/>
+      </svg>`;
 
-        const manifestData = {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const pngUrl = canvas.toDataURL('image/png');
+
+        document.getElementById('apple-touch-icon').href = pngUrl;
+
+        const manifest = {
           name: 'MalaBlindada - Checklist de Viagem',
           short_name: 'MalaBlindada',
-          description: 'Checklist privado de viagem salvo localmente no seu celular.',
-          start_url: window.location.href.split('#')[0],
+          description: 'Checklist privado de viagem offline',
+          start_url: './',
           display: 'standalone',
-          orientation: 'portrait',
           background_color: '#050d1a',
           theme_color: '#050d1a',
           icons: [
-            {
-              src: iconUrl,
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any maskable'
-            }
+            { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
           ]
         };
 
-        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
         const manifestUrl = URL.createObjectURL(manifestBlob);
-        const manifestLink = document.getElementById('dynamic-manifest');
-        if (manifestLink) manifestLink.href = manifestUrl;
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      };
+      img.src = 'data:image/svg+xml;base64,' + btoa(svgIcon);
 
-        // Registra Service Worker inline para suporte offline e reconhecimento PWA
-        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          const swCode = `
-            const CACHE_NAME = 'malablindada-cache-v1';
-            self.addEventListener('install', (event) => {
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (event) => {
-              event.waitUntil(self.clients.claim());
-            });
-            self.addEventListener('fetch', (event) => {
-              event.respondWith(
-                fetch(event.request).catch(() => caches.match(event.request))
-              );
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {
-            // Ignora silenciosamente em ambientes sandboxed
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        const swCode = `
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+          self.addEventListener('fetch', e => {
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
           });
-        }
-      } catch (err) {
-        console.warn('PWA setup fallback ativo:', err);
-      }
-
-      // Verifica se já está rodando como app instalado ou marcado pelo usuário
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone || localStorage.getItem(INSTALLED_FLAG_KEY) === 'true') {
-        updateInstallButtonState(true);
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
       }
     }
 
-    function updateInstallButtonState(installed) {
-      const btn = document.getElementById('btn-install-app');
-      const label = document.getElementById('btn-install-label');
-      if (!btn || !label) return;
-      if (installed) {
-        btn.classList.add('installed');
-        label.textContent = 'App Instalado';
-      } else {
-        btn.classList.remove('installed');
-        label.textContent = 'Instalar App no Celular';
+    function updateInstallBarVisibility() {
+      if (isAppInstalled() || sessionStorage.getItem(DISMISS_KEY) === '1') {
+        installTopBar.classList.remove('visible');
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (deferredPrompt || isIos) {
+        installTopBar.classList.add('visible');
       }
     }
 
-    // Captura o evento nativo de instalação do Android/Chrome
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
-      deferredInstallPrompt = e;
-      updateInstallButtonState(false);
+      deferredPrompt = e;
+      updateInstallBarVisibility();
     });
 
     window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      localStorage.setItem(INSTALLED_FLAG_KEY, 'true');
-      updateInstallButtonState(true);
+      deferredPrompt = null;
+      installTopBar.classList.remove('visible');
     });
 
-    async function triggerAppInstall() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choiceResult = await deferredInstallPrompt.userChoice;
-        if (choiceResult && choiceResult.outcome === 'accepted') {
-          localStorage.setItem(INSTALLED_FLAG_KEY, 'true');
-          updateInstallButtonState(true);
+    function dismissInstallBar() {
+      sessionStorage.setItem(DISMISS_KEY, '1');
+      installTopBar.classList.remove('visible');
+    }
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installTopBar.classList.remove('visible');
         }
-        deferredInstallPrompt = null;
-      } else {
-        // Exibe guia rápido para iOS Safari ou navegadores sem prompt automático
-        document.getElementById('install-modal').classList.add('open');
+        deferredPrompt = null;
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        document.getElementById('ios-modal').style.display = 'flex';
       }
     }
 
-    function closeInstallModal() {
-      document.getElementById('install-modal').classList.remove('open');
+    function closeIosModal(e) {
+      if (e.target.id === 'ios-modal') {
+        document.getElementById('ios-modal').style.display = 'none';
+      }
     }
 
-    function markAsInstalled() {
-      localStorage.setItem(INSTALLED_FLAG_KEY, 'true');
-      updateInstallButtonState(true);
-      closeInstallModal();
-    }
-
-    // Configuração das 3 seções obrigatórias
+    // ====== LÓGICA DO CHECKLIST E PASSAGENS ======
     const SECTIONS = [
       { id: 'indispensaveis', title: 'Indispensáveis', icon: '🔑' },
       { id: 'pet', title: 'Pet', icon: '🐾' },
       { id: 'suplementos', title: 'Suplementos', icon: '💊' }
     ];
 
-    // Chaves do localStorage
-    const STORAGE_KEY = 'malablindada_items_v1';
-    const TICKET_KEYS = {
-      ida: 'malablindada_ticket_ida_v1',
-      volta: 'malablindada_ticket_volta_v1'
-    };
+    const STORAGE_KEY = 'malablindada_items_v2';
+    const TICKETS_KEY = 'malablindada_tickets_v2';
 
-    let activeTicketTab = 'ida';
+    let currentTicketTab = 'ida';
 
-    // Carrega dados salvos localmente ou inicia estrutura vazia
-    let itemsData = {
+    let itemsData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       indispensaveis: [],
       pet: [],
       suplementos: []
     };
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && typeof saved === 'object') {
-        itemsData.indispensaveis = Array.isArray(saved.indispensaveis) ? saved.indispensaveis : [];
-        itemsData.pet = Array.isArray(saved.pet) ? saved.pet : [];
-        itemsData.suplementos = Array.isArray(saved.suplementos) ? saved.suplementos : [];
-      }
-    } catch (e) {
-      console.warn('Erro ao carregar dados locais, iniciando lista limpa.', e);
-    }
+    let ticketsData = JSON.parse(localStorage.getItem(TICKETS_KEY)) || {
+      ida: null,
+      volta: null
+    };
 
-    // Função de Modal de Confirmação
-    function askConfirmation({ badgeText, badgeType, message, confirmLabel, cancelLabel }) {
-      return new Promise((resolve) => {
-        const modal = document.getElementById('custom-modal');
-        const badge = document.getElementById('modal-badge');
-        const textEl = document.getElementById('modal-text');
-        const actionsEl = document.getElementById('modal-actions');
-
-        badge.textContent = badgeText;
-        badge.className = 'modal-step-badge ' + (badgeType === 'danger' ? 'step-danger' : 'step-add');
-        textEl.textContent = message;
-        actionsEl.innerHTML = '';
-
-        if (cancelLabel) {
-          const btnCancel = document.createElement('button');
-          btnCancel.type = 'button';
-          btnCancel.className = 'modal-btn modal-btn-cancel';
-          btnCancel.textContent = cancelLabel;
-          btnCancel.onclick = () => {
-            modal.classList.remove('open');
-            resolve(false);
-          };
-          actionsEl.appendChild(btnCancel);
-        }
-
-        const btnConfirm = document.createElement('button');
-        btnConfirm.type = 'button';
-        btnConfirm.className = 'modal-btn ' + (badgeType === 'danger' ? 'modal-btn-confirm-del' : 'modal-btn-confirm-add');
-        btnConfirm.textContent = confirmLabel;
-        btnConfirm.onclick = () => {
-          modal.classList.remove('open');
-          resolve(true);
-        };
-        actionsEl.appendChild(btnConfirm);
-
-        modal.classList.add('open');
-      });
-    }
-
-    // Salva os itens no localStorage e atualiza a tela
     function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(itemsData));
-      } catch (e) {
-        console.error('Erro ao salvar no localStorage:', e);
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(itemsData));
       renderSections();
     }
 
-    // Adiciona item com 1 confirmação
-    async function addItem(sectionId) {
+    function addItem(sectionId) {
       const input = document.getElementById(`input-${sectionId}`);
-      if (!input) return;
-
       const text = input.value.trim();
-      if (!text) {
-        input.focus();
-        return;
-      }
+      if (!text) return;
 
-      const sectionObj = SECTIONS.find(s => s.id === sectionId);
-      const sectionName = sectionObj ? sectionObj.title : sectionId;
-
-      const confirmed = await askConfirmation({
-        badgeText: 'Confirmação de Inclusão (1/1)',
-        badgeType: 'add',
-        message: `Deseja adicionar "${text}" na seção ${sectionName}?`,
-        confirmLabel: 'Sim, adicionar',
-        cancelLabel: 'Cancelar'
-      });
-
-      if (!confirmed) return;
+      const confirmAdd = confirm(`Deseja adicionar "${text}" nesta lista?`);
+      if (!confirmAdd) return;
 
       itemsData[sectionId].push({
         id: Date.now(),
@@ -914,7 +733,6 @@
       saveData();
     }
 
-    // Marca ou desmarca um item da lista
     function toggleItem(sectionId, itemId) {
       const item = itemsData[sectionId].find(i => i.id === itemId);
       if (item) {
@@ -923,37 +741,22 @@
       }
     }
 
-    // Exclui item com 2 confirmações seguidas
-    async function deleteItem(sectionId, itemId) {
+    function deleteItem(sectionId, itemId) {
       const item = itemsData[sectionId].find(i => i.id === itemId);
       if (!item) return;
 
-      const firstConfirm = await askConfirmation({
-        badgeText: '1ª Confirmação de Exclusão',
-        badgeType: 'danger',
-        message: `Deseja excluir o item "${item.text}"?`,
-        confirmLabel: 'Continuar',
-        cancelLabel: 'Cancelar'
-      });
+      const firstConfirm = confirm(`1ª Confirmação: Deseja excluir "${item.text}"?`);
       if (!firstConfirm) return;
 
-      const secondConfirm = await askConfirmation({
-        badgeText: '2ª Confirmação (Final)',
-        badgeType: 'danger',
-        message: `Tem certeza absoluta que deseja apagar "${item.text}" da lista?`,
-        confirmLabel: 'Excluir definitivamente',
-        cancelLabel: 'Manter item'
-      });
+      const secondConfirm = confirm(`2ª Confirmação: Confirma definitivamente a exclusão de "${item.text}"?`);
       if (!secondConfirm) return;
 
       itemsData[sectionId] = itemsData[sectionId].filter(i => i.id !== itemId);
       saveData();
     }
 
-    // Renderiza as 3 seções com o campo de adição de itens (input + botão +)
     function renderSections() {
       const container = document.getElementById('sections-container');
-      if (!container) return;
       container.innerHTML = '';
 
       SECTIONS.forEach(sec => {
@@ -984,14 +787,8 @@
             <span class="badge">${checkedCount}/${list.length}</span>
           </div>
           <div class="add-group">
-            <input
-              type="text"
-              id="input-${sec.id}"
-              placeholder="Novo item..."
-              aria-label="Adicionar novo item em ${sec.title}"
-              onkeydown="if(event.key==='Enter'){ event.preventDefault(); addItem('${sec.id}'); }"
-            >
-            <button type="button" class="btn-add" title="Adicionar item" onclick="addItem('${sec.id}')">+</button>
+            <input type="text" id="input-${sec.id}" placeholder="Adicionar em ${sec.title}..." onkeypress="if(event.key==='Enter') addItem('${sec.id}')">
+            <button type="button" class="btn-add" onclick="addItem('${sec.id}')">+</button>
           </div>
           ${itemsHtml}
         `;
@@ -1006,65 +803,62 @@
       return div.innerHTML;
     }
 
-    // Alterna visualização entre Passagem de Ida e Passagem de Volta
-    function switchTicketTab(direction) {
-      activeTicketTab = direction;
-      document.getElementById('tab-ida').classList.toggle('active', direction === 'ida');
-      document.getElementById('tab-volta').classList.toggle('active', direction === 'volta');
+    // Lógica das Passagens (Ida e Volta)
+    const ticketInput = document.getElementById('ticket-input');
+    const ticketPreview = document.getElementById('ticket-preview');
+    const previewContainer = document.getElementById('ticket-preview-container');
+    const uploadArea = document.getElementById('upload-area');
+    const uploadLabelText = document.getElementById('upload-label-text');
+    const ticketTagLabel = document.getElementById('ticket-tag-label');
 
-      document.getElementById('panel-ida').style.display = direction === 'ida' ? 'block' : 'none';
-      document.getElementById('panel-volta').style.display = direction === 'volta' ? 'block' : 'none';
+    function switchTicketTab(tab) {
+      currentTicketTab = tab;
+      document.getElementById('tab-ida').classList.toggle('active', tab === 'ida');
+      document.getElementById('tab-volta').classList.toggle('active', tab === 'volta');
+      renderTicketView();
     }
 
-    // Atualiza o estado visual dos slots de Ida e Volta
-    function loadTickets() {
-      ['ida', 'volta'].forEach(dir => {
-        const savedImg = localStorage.getItem(TICKET_KEYS[dir]);
-        const previewImg = document.getElementById(`preview-img-${dir}`);
-        const previewContainer = document.getElementById(`preview-container-${dir}`);
-        const uploadArea = document.getElementById(`upload-area-${dir}`);
-        const tabBtn = document.getElementById(`tab-${dir}`);
-
-        if (savedImg) {
-          previewImg.src = savedImg;
-          previewContainer.style.display = 'flex';
-          uploadArea.style.display = 'none';
-          tabBtn.classList.add('has-file');
-        } else {
-          previewImg.removeAttribute('src');
-          previewContainer.style.display = 'none';
-          uploadArea.style.display = 'block';
-          tabBtn.classList.remove('has-file');
-        }
-      });
+    function updateTicketDots() {
+      document.getElementById('dot-ida').classList.toggle('saved', Boolean(ticketsData.ida));
+      document.getElementById('dot-volta').classList.toggle('saved', Boolean(ticketsData.volta));
     }
 
-    // Upload e compressão da imagem de Ida ou Volta
-    async function handleTicketUpload(e, direction) {
+    function renderTicketView() {
+      updateTicketDots();
+      const savedImg = ticketsData[currentTicketTab];
+      const isIda = currentTicketTab === 'ida';
+
+      if (savedImg) {
+        ticketPreview.src = savedImg;
+        ticketTagLabel.textContent = isIda ? '🛫 Comprovante de Ida' : '🛬 Comprovante de Volta';
+        previewContainer.style.display = 'flex';
+        uploadArea.style.display = 'none';
+      } else {
+        uploadLabelText.innerHTML = isIda
+          ? 'Anexe o print da passagem de <strong>IDA</strong>.'
+          : 'Anexe o print da passagem de <strong>VOLTA</strong>.';
+        previewContainer.style.display = 'none';
+        uploadArea.style.display = 'block';
+      }
+    }
+
+    ticketInput.addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
 
-      const labelDir = direction === 'ida' ? 'Passagem de Ida' : 'Passagem de Volta';
-
-      const confirmImg = await askConfirmation({
-        badgeText: 'Confirmação de Imagem (1/1)',
-        badgeType: 'add',
-        message: `Deseja salvar esta imagem como ${labelDir} neste aparelho?`,
-        confirmLabel: 'Sim, salvar',
-        cancelLabel: 'Cancelar'
-      });
-
+      const label = currentTicketTab === 'ida' ? 'IDA' : 'VOLTA';
+      const confirmImg = confirm(`Deseja salvar esta imagem como passagem de ${label}?`);
       if (!confirmImg) {
-        e.target.value = '';
+        ticketInput.value = '';
         return;
       }
 
       const reader = new FileReader();
       reader.onload = function(event) {
         const img = new Image();
-        img.onload = async function() {
+        img.onload = function() {
           const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 1200;
+          const MAX_WIDTH = 1100;
           let width = img.width;
           let height = img.height;
 
@@ -1078,56 +872,39 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
 
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
           try {
-            localStorage.setItem(TICKET_KEYS[direction], compressedDataUrl);
-            loadTickets();
+            ticketsData[currentTicketTab] = compressedDataUrl;
+            localStorage.setItem(TICKETS_KEY, JSON.stringify(ticketsData));
+            ticketInput.value = '';
+            renderTicketView();
           } catch (err) {
-            await askConfirmation({
-              badgeText: 'Aviso de Armazenamento',
-              badgeType: 'danger',
-              message: 'A imagem é muito pesada para a memória do navegador. Tente anexar um print mais leve.',
-              confirmLabel: 'Entendi',
-              cancelLabel: null
-            });
+            alert('A imagem ficou muito pesada para a memória local. Tente recortar o print.');
           }
         };
         img.src = event.target.result;
       };
       reader.readAsDataURL(file);
-    }
+    });
 
-    // Remoção da passagem (Ida ou Volta) com 2 confirmações seguidas
-    async function handleRemoveTicket(direction) {
-      const labelDir = direction === 'ida' ? 'Passagem de Ida' : 'Passagem de Volta';
-
-      const c1 = await askConfirmation({
-        badgeText: '1ª Confirmação de Exclusão',
-        badgeType: 'danger',
-        message: `Deseja remover a imagem da ${labelDir}?`,
-        confirmLabel: 'Continuar',
-        cancelLabel: 'Cancelar'
-      });
+    function removeTicket() {
+      const label = currentTicketTab === 'ida' ? 'IDA' : 'VOLTA';
+      const c1 = confirm(`1ª Confirmação: Deseja remover a passagem de ${label}?`);
       if (!c1) return;
-
-      const c2 = await askConfirmation({
-        badgeText: '2ª Confirmação (Final)',
-        badgeType: 'danger',
-        message: `Tem certeza absoluta que deseja apagar o print da ${labelDir}?`,
-        confirmLabel: 'Apagar passagem',
-        cancelLabel: 'Manter'
-      });
+      const c2 = confirm(`2ª Confirmação: Tem certeza que deseja apagar a foto de ${label}?`);
       if (!c2) return;
 
-      localStorage.removeItem(TICKET_KEYS[direction]);
-      document.getElementById(`ticket-input-${direction}`).value = '';
-      loadTickets();
+      ticketsData[currentTicketTab] = null;
+      localStorage.setItem(TICKETS_KEY, JSON.stringify(ticketsData));
+      ticketInput.value = '';
+      renderTicketView();
     }
 
-    // Inicializa o aplicativo e os recursos PWA ao carregar
+    // Inicializa tudo
     setupPWA();
+    updateInstallBarVisibility();
     renderSections();
-    loadTickets();
+    renderTicketView();
   </script>
 </body>
 </html>
